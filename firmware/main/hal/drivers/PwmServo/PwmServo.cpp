@@ -82,6 +82,14 @@ void PwmServo::init()
             mclog::tagError(_tag, "ledc_timer_config failed: {}", esp_err_to_name(err));
             return;
         }
+
+        // Install fade service (required by ledc_set_duty_and_update)
+        err = ledc_fade_func_install(0);
+        if (err != ESP_OK) {
+            mclog::tagError(_tag, "ledc_fade_func_install failed: {}", esp_err_to_name(err));
+            return;
+        }
+
         ledc_timer_init_done = true;
     }
 

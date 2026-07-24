@@ -371,9 +371,9 @@ void Hal::servo_init()
 {
     mclog::tagInfo("HAL-Servo", "init (PWM)");
 
-    // Yaw servo: GPIO20, LEDC_CH0, -90° ~ +90°
+    // Yaw servo: GPIO6, LEDC_CH0, -90° ~ +90°
     auto yaw_servo = std::make_unique<PwmServo>(
-        GPIO_NUM_20,
+        GPIO_NUM_6,
         LEDC_CHANNEL_0,
         50,
         500,
@@ -382,9 +382,9 @@ void Hal::servo_init()
         900
     );
 
-    // Pitch servo: GPIO21, LEDC_CH1, 30° ~ 90°
+    // Pitch servo: GPIO7, LEDC_CH1, 30° ~ 90°
     auto pitch_servo = std::make_unique<PwmServo>(
-        GPIO_NUM_21,
+        GPIO_NUM_7,
         LEDC_CHANNEL_1,
         50,
         500,
@@ -398,7 +398,7 @@ void Hal::servo_init()
 
     GetStackChan().attachMotion(std::move(motion));
 
-    mclog::tagInfo("HAL-Servo", "PWM servo init ok: yaw=GPIO20, pitch=GPIO21");
+    mclog::tagInfo("HAL-Servo", "PWM servo init ok: yaw=GPIO6, pitch=GPIO7");
 }
 
 #else

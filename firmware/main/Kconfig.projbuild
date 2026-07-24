@@ -1024,7 +1024,7 @@ choice SERVO_TYPE
         bool "Standard PWM servo (SG90, MG90, etc.)"
         help
             Use standard 50Hz PWM servos via ESP32 LEDC.
-            Yaw: GPIO20 (LEDC_CH0), Pitch: GPIO21 (LEDC_CH1).
+            Yaw: GPIO21 (LEDC_CH1), Pitch: GPIO22 (LEDC_CH2).
             No position feedback — animation uses spring physics internally.
 
 endchoice
